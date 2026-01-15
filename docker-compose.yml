@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  docsend-downloader:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - BROWSER_TIMEOUT_MS=30000
+      - SESSION_TTL_SECONDS=300
+      # Debug settings - set to true to enable verbose logging
+      - DEBUG=true
+      - DEBUG_SCREENSHOTS=true
+      - DEBUG_SCREENSHOT_DIR=/app/debug_screenshots
+      - LOG_LEVEL=DEBUG
+    volumes:
+      - ./app:/app/app
+      # Mount for debug screenshots (viewable from host)
+      - ./debug_screenshots:/app/debug_screenshots
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

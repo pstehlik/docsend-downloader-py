@@ -1,0 +1,17 @@
+# Web Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+pydantic[email]==2.5.3
+pydantic-settings==2.1.0
+
+# Browser Automation
+playwright==1.41.0
+
+# HTTP Client (async)
+httpx==0.26.0
+
+# PDF Generation
+reportlab==4.0.9
+
+# Image Processing
+Pillow==10.2.0
