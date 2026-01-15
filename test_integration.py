@@ -18,7 +18,7 @@ from datetime import datetime
 import httpx
 
 # Test configuration
-DEFAULT_URL = "https://docsend.com/view/XXXXXX"
+DEFAULT_URL = "https://docsend.com/view/xxxxx"
 DEFAULT_EMAIL = "user@aol.com"
 API_ENDPOINT = "http://localhost:8000/api/v1/download"
 HEALTH_ENDPOINT = "http://localhost:8000/health"

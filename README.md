@@ -72,6 +72,13 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
 Both methods include auto-reload enabled, so code changes will automatically restart the server.
 
+### Option 3: Render.com (Docker)
+
+1. Create a new Web Service on Render and connect this repository.
+2. Render will detect `render.yaml` and build using the `Dockerfile`.
+3. Deploy. The service will listen on the `PORT` Render provides.
+4. Render health check URL: `/health`
+
 ## Usage
 
 ### API Endpoints

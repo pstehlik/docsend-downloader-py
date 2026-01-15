@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: docsend-downloader
+    env: docker
+    healthCheckPath: /health
+    autoDeploy: true
